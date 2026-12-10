@@ -132,11 +132,11 @@ class ResolveProductsTest(unittest.TestCase):
 
 class DefaultDbPathTest(unittest.TestCase):
     def test_explicit_db_wins(self):
-        env = {config.ENV_DB: "/tmp/x/ced.db", "HERMES_HOME": "/tmp/h"}
-        self.assertEqual(config.default_db_path(env), pathlib.Path("/tmp/x/ced.db"))
+        env = {config.ENV_DB: "/srv/x/ced.db", "HERMES_HOME": "/srv/h"}
+        self.assertEqual(config.default_db_path(env), pathlib.Path("/srv/x/ced.db"))
 
     def test_under_hermes_home(self):
-        self.assertEqual(config.default_db_path({"HERMES_HOME": "/tmp/h"}), pathlib.Path("/tmp/h/ced-taker/ced.db"))
+        self.assertEqual(config.default_db_path({"HERMES_HOME": "/srv/h"}), pathlib.Path("/srv/h/ced-taker/ced.db"))
 
     def test_default_is_dot_hermes_in_home(self):
         expected = pathlib.Path("~/.hermes").expanduser() / "ced-taker" / "ced.db"

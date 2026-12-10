@@ -183,6 +183,23 @@ class RecordEventTest(StoreCase):
         self.assertEqual((entry.name, entry.reason), (None, "state_bad_format"))
 
 
+class FindUsableTest(StoreCase):
+    def test_only_exact_active_confirmed_key_notes_in_name_order(self):
+        for name in ("zeta", "Amount", "amount", "draft", "gone"):
+            self.db.upsert_note(key_note(name=name, status="draft" if name == "draft" else "confirmed"), SHA_A, T1)
+        self.db.upsert_note(key_note(name="amount", product="other"), SHA_A, T1)
+        self.db.mark_inactive("demo", "gone", "removed", T2)
+        names = ["zeta", "amount", "draft", "gone", "missing", "amount", "x'); DROP TABLE notes; --"]
+        self.assertEqual([(n.product, n.name) for n in self.db.find_usable("demo", names)],
+                         [("demo", "amount"), ("demo", "zeta")])
+
+    def test_more_names_than_sqlite_variables(self):
+        self.db.upsert_note(key_note(name="n1999"), SHA_A, T1)
+        names = [f"n{i}" for i in range(2000)]
+        self.assertEqual([n.name for n in self.db.find_usable("demo", names)], ["n1999"])
+        self.assertEqual(self.db.find_usable("demo", []), [])
+
+
 class OpenTest(unittest.TestCase):
     def test_file_db_is_private_and_persists(self):
         with tempfile.TemporaryDirectory() as tmp:

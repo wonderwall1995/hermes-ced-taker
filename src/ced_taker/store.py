@@ -7,6 +7,7 @@ DB는 볼트의 CED에서 다시 만들 수 있는 캐시이며, 원문의 저�
 시각은 호출하는 쪽이 넘긴다 (시험에서 고정하기 위해서).
 """
 
+import json
 import os
 import sqlite3
 from dataclasses import dataclass
@@ -272,19 +273,14 @@ class Store:
 
     def find_usable(self, product, names):
         """컬럼명이 정확히 같은(대소문자 구분) 해설용 문서를 이름순으로 돌려준다."""
-        names = sorted(set(names))
-        found = []
-        for i in range(0, len(names), 500):  # SQLite 변수 개수 제한을 피한다
-            chunk = names[i : i + 500]
-            marks = ",".join("?" * len(chunk))
-            rows = self.conn.execute(
-                "SELECT product, name, kind, sha256, status, doc_time, note_count, body, active, inactive_reason,"
-                " changed_at FROM notes WHERE product = ? AND kind = 'key' AND active = 1 AND status = 'confirmed'"
-                f" AND name IN ({marks})",
-                [product, *chunk],
-            )
-            found.extend(StoredNote(*r[:8], bool(r[8]), *r[9:]) for r in rows)
-        return sorted(found, key=lambda n: n.name)
+        # 이름 목록은 JSON 배열 하나로 넘긴다. SQL 문이 고정되고 SQLite 변수 개수 제한도 받지 않는다.
+        rows = self.conn.execute(
+            "SELECT product, name, kind, sha256, status, doc_time, note_count, body, active, inactive_reason,"
+            " changed_at FROM notes WHERE product = ? AND kind = 'key' AND active = 1 AND status = 'confirmed'"
+            " AND name IN (SELECT value FROM json_each(?)) ORDER BY name",
+            (product, json.dumps(sorted(set(names)), ensure_ascii=False)),
+        )
+        return [StoredNote(*r[:8], bool(r[8]), *r[9:]) for r in rows]
 
     def misses(self, product):
         rows = self.conn.execute(
