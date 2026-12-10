@@ -1,0 +1,8 @@
+{
+  "schema_version": 2,
+  "generated": {
+    ".harness/bridge.py": "64ae33df1eadaad28b52762e6945eb19d064fd7f2c1d69c0c0b781062bd65d8e",
+    ".agents/skills/req/SKILL.md": "b0eeaf754b36a5fd2d4e62026a62ec36fdd71e03719a5170ca79f15e16ba7232",
+    ".claude/skills/req/SKILL.md": "b0eeaf754b36a5fd2d4e62026a62ec36fdd71e03719a5170ca79f15e16ba7232"
+  }
+}

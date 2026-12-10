@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": [
+              "-c",
+              "from pathlib import Path; import runpy; p=next((p for p in [Path.cwd(),*Path.cwd().parents] if (p/'.harness/bridge.py').is_file()),None); assert p is not None, 'private-harness: bridge missing; common rules NOT loaded'; runpy.run_path(str(p/'.harness/bridge.py'),run_name='__main__')"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
