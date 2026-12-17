@@ -1,5 +1,16 @@
 # 인수인계
 
+## 2026-12-17 Codex — REQ-0001 README 불필요한 서술 삭제
+
+- 작업·세션: [REQ-0001](tasks/REQ-0001/README.md), [Codex 세션](tasks/REQ-0001/sessions/2026-12-17_053704_UTC_codex_f6728b0f.md).
+- 목표·기준: README 지정 섹션과 본문 삭제 후 커밋·푸시. main `e199dd84981941cdc77173839675b9e89ba00605`, 시작 시 clean. 아래 과거 미커밋 설명은 이전 시점 기록이다.
+- 완료 변경: README.md의 문제 프레임, 설계, 아쉬운 점, 회고 (KPT) 삭제와 작업 기록. 제품 코드 변경 없음.
+- 검증: git diff --check exit 0, README diff 직접 검토, 전체 프로젝트 README 42개 대상 헤더 잔존 0. security: passed; failures=없음; known_gaps=없음.
+- 미검증: 문서 삭제 작업이므로 verify·빌드·앱 실행·브라우저 렌더링은 재실행하지 않음. 과거 verification은 이번 변경 검증이 아님.
+- 실패·제약: 기존 보안 발견·분석 미지원은 별도이며 통과로 보지 않는다. 무관한 코드·이력 변경 없음.
+- 현재 상태·다음 시작점: README 커밋 `7017274349190bd3bc1ae26ab700e3b4c538e6b9` 완료. 기록 커밋 후 함께 origin/main 푸시 진행. 해시·원격 확인은 본 세션 후속 기록과 하네스 REQ-0015에서 확인한다.
+
+
 - 갱신 시각·작성 도구: 2026-12-11, Claude Code (하네스 REQ-0011)
 - 목표: 하네스 `security`의 Bandit 중간 심각도 발견을 예외·억제 없이 코드로 해소
 - 작업 폴더·브랜치·기준 커밋: 저장소 루트, `main`, `e4310e6`
